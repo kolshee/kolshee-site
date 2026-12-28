@@ -250,7 +250,7 @@ async function setLang(l){let d=null;if(l!='ar'&&l!='en')try{d=await xload(l)}ca
  LG=l;XT=null;lang=l=='ar'?0:1;XT=d;words();document.documentElement.lang=l;$('#langS').value=l;try{localStorage.setItem('kolshee-lang',l)}catch{}jrSrc();oeDraw()}
 $('#langS').replaceChildren(...Object.entries(LGS).map(([k,v])=>new Option(v,k)));$('#langS').onchange=e=>setLang(e.target.value);
 // the journey film
-const jrSrc=()=>{for(const i of['#jrV','#jdV']){const v=$(i),on=!v.paused;v.src=`film/${LG}.mp4`;v.poster=`film/${LG}.jpg`;if(on)v.play().catch(()=>{})}},jrOpen=()=>{$('#jd').showModal();$('#jdV').currentTime=0;$('#jdV').play().catch(()=>{})};
+const jrSrc=()=>{for(const i of['#jrV','#jdV','#jrC']){const v=$(i),on=!v.paused;{const f=i=='#jrC'?LG:'farmer-'+(LG=='ar'?'ar':'en');v.src=`film/${f}.mp4`;v.poster=`film/${f}.jpg`}if(on)v.play().catch(()=>{})}},jrOpen=()=>{$('#jd').showModal();$('#jdV').currentTime=0;$('#jdV').play().catch(()=>{})};
 $('#jrB').onclick=$('#jrV').onclick=$('#heW').onclick=$('#nvJ').onclick=jrOpen;$('#jdX').onclick=()=>$('#jd').close();$('#jd').onclose=()=>$('#jdV').pause();$('#jd').onclick=e=>{if(e.target==$('#jd'))$('#jd').close()};
 new IntersectionObserver(L=>L.forEach(x=>{const v=$('#jrV');x.isIntersecting&&!calm?v.play().catch(()=>{}):v.pause()}),{threshold:.3}).observe($('#jrV'));
 $('#nvO').onclick=()=>{if(document.body.dataset.v!='home')homeGo();$('#oem').scrollIntoView({behavior:calm?'instant':'smooth'})};
