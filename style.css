@@ -222,3 +222,12 @@ body[data-v=home] #askB{font-size:0;width:54px;height:54px;min-height:0;padding:
 .lpc .btn{border:1px solid #D0D5DD}
 #pdAd{color:#101828!important}
 .fg-p img,.mx-p img,.lu .ban-p img,.pd-l.ad img{filter:none!important}
+
+.vds{padding:clamp(36px,6vw,90px) var(--pad)}
+.vds h2{margin-bottom:clamp(16px,2vw,28px)}
+.vd-r{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px}
+.vd-r video{flex:0 0 auto;height:clamp(240px,34vw,460px);border-radius:18px;background:#101828;scroll-snap-align:start}
+.vd-r video.w{aspect-ratio:16/9}.vd-r video.t{aspect-ratio:2/3}
+.tad{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:2/3;align-self:start}
+.tad img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.tad{grid-column:span 2}}
